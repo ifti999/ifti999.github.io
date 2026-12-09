@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Explore Destination | Wild Ladakh</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <section style="max-width: 900px; margin: 0 auto; padding: 3rem 1.5rem;">
+    <a href="index.html#districts" style="display: inline-block; margin-bottom: 1.5rem; font-weight: 700; color: #0f172a; text-decoration: none;">
+      ← Back to All 8 Districts
+    </a>
+
+    <div id="place-content"></div>
+  </section>
+
+  <script src="data.js"></script>
+  <script>
+    const WHATSAPP_NUMBER = "910000000000";
+    const params = new URLSearchParams(window.location.search);
+    const placeId = params.get("id");
+    let foundPlace = null;
+
+    if (typeof ladakhDistricts !== "undefined") {
+      for (const d of ladakhDistricts) {
+        const match = d.places.find((p) => p.id === placeId);
+        if (match) {
+          foundPlace = match;
+          break;
+        }
+      }
+    }
+
+    const container = document.getElementById("place-content");
+
+    if (!foundPlace) {
+      container.innerHTML = '<h2>Destination not found.</h2><p>Please go back and select a place from one of the 8 districts.</p>';
+    } else {
+      document.title = foundPlace.title + " | Wild Ladakh";
+
+      const photosHtml = foundPlace.photos
+        .map(function(src) {
+          return '<div style="border-radius: 0.75rem; overflow: hidden; border: 1px solid #e2e8f0;">' +
+            '<img src="' + src + '" alt="' + foundPlace.title + '" style="width: 100%; height: 280px; object-fit: cover;" onerror="this.src=\'https://unsplash.com\'" />' +
+            '</div>';
+        })
+        .join("");
+
+      const whatsappMsg = encodeURIComponent(
+        "Hi Wild Ladakh! I would like to inquire about visiting " + foundPlace.title + " (" + foundPlace.district + ")."
+      );
+
+      container.innerHTML =
+        '<div style="margin-bottom: 2rem;">' +
+          '<div style="font-size: 0.8rem; font-weight: 700; text-transform: uppercase; color: #d97706; margin-bottom: 0.5rem;">' +
+            foundPlace.district + ' • ' + foundPlace.category +
+          '</div>' +
+          '<h1 style="font-size: 2.25rem; font-weight: 800; margin-bottom: 0.5rem;">' + foundPlace.title + '</h1>' +
+          '<p style="color: #475569;">Best Season: <strong>' + foundPlace.season + '</strong></p>' +
+        '</div>' +
+
+        '<div class="grid" style="margin-bottom: 2.5rem;">' +
+          photosHtml +
+        '</div>' +
+
+        '<div class="bg-white">' +
+          '<h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 0.75rem;">About ' + foundPlace.title + '</h3>' +
+          '<p style="color: #334155; margin-bottom: 2rem;">' + foundPlace.description + '</p>' +
+
+          '<div style="border-top: 1px solid #e2e8f0; padding-top: 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">' +
+            '<div>' +
+              '<p style="font-weight: 700;">Plan Your Visit to ' + foundPlace.title + '</p>' +
+              '<p style="font-size: 0.875rem; color: #475569;">Book custom tours, hotels, bikes, or local guides across Ladakh.</p>' +
+            '</div>' +
+            '<a href="https://wa.me' + WHATSAPP_NUMBER + '?text=' + whatsappMsg + '" target="_blank" style="background-color: #059669; color: #ffffff; padding: 0.8rem 1.5rem; border-radius: 0.5rem; font-weight: 700; text-decoration: none;">' +
+              'Inquire on WhatsApp' +
+            '</a>' +
+          '</div>' +
+        '</div>';
+    }
+  </script>
+</body>
+</html>
