@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>All 8 Districts of Ladakh | Wild Ladakh</title>
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #f8fafc; color: #0f172a; line-height: 1.6; }
+    .top-bar { background: #0f172a; color: #fff; padding: 2.5rem 1.5rem; text-align: center; }
+    .top-bar a { color: #fbbf24; text-decoration: none; font-weight: 700; display: inline-block; margin-bottom: 1rem; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+    #district-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-bottom: 2.5rem; }
+    #district-filters button { padding: 0.5rem 1.1rem; border-radius: 99px; font-weight: 600; font-size: 0.875rem; cursor: pointer; border: 1px solid #cbd5e1; background: #fff; color: #334155; }
+    #district-filters button.active { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
+    .district-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 1rem; padding: 1.5rem; margin-bottom: 2rem; }
+    .grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); margin-top: 1.25rem; }
+    .place-card { display: block; text-decoration: none; color: inherit; border: 1px solid #e2e8f0; border-radius: 0.75rem; overflow: hidden; background: #fff; }
+    .place-card:hover { border-color: #f59e0b; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    .place-card img { width: 100%; height: 190px; object-fit: cover; display: block; }
+    .place-card-body { padding: 1.25rem; }
+    .tag { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #d97706; }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <a href="index.html">← Back to Home</a>
+    <h1>Explore All 8 Districts of Ladakh</h1>
+    <p style="color: #cbd5e1; margin-top: 0.5rem;">Tap any district or destination below to view photos and trip details.</p>
+  </div>
+
+  <div class="container">
+    <div id="district-filters"></div>
+    <div id="district-list"></div>
+  </div>
+
+  <script src="data.js"></script>
+  <script>
+    let activeDistrict = "all";
+    const filterContainer = document.getElementById("district-filters");
+    const listContainer = document.getElementById("district-list");
+
+    function renderFilters() {
+      if (typeof ladakhDistricts === "undefined") {
+        listContainer.innerHTML = "<p style='text-align:center;'>Please create <strong>data.js</strong> in GitHub to load the 8 districts.</p>";
+        return;
+      }
+      let html = '<button onclick="setDistrict(\'all\')" class="' + (activeDistrict === "all" ? "active" : "") + '">All 8 Districts</button>';
+      ladakhDistricts.forEach(function(d) {
+        html += '<button onclick="setDistrict(\'' + d.id + '\')" class="' + (activeDistrict === d.id ? "active" : "") + '">' + d.name + '</button>';
+      });
+      filterContainer.innerHTML = html;
+    }
+
+    function renderDistricts() {
+      if (typeof ladakhDistricts === "undefined") return;
+      const visible = activeDistrict === "all" ? ladakhDistricts : ladakhDistricts.filter(function(d) { return d.id === activeDistrict; });
+      listContainer.innerHTML = visible.map(function(d) {
+        const cards = d.places.map(function(p) {
+          return '<a href="place.html?id=' + p.id + '" class="place-card">' +
+            '<img src="' + p.photos[0] + '" alt="' + p.title + '" onerror="this.src=\'https://unsplash.com\'" />' +
+            '<div class="place-card-body">' +
+            '<div class="tag">' + p.category + '</div>' +
+            '<h3 style="margin: 0.35rem 0;">' + p.title + '</h3>' +
+            '<p style="color: #475569; font-size: 0.9rem;">' + p.summary + '</p>' +
+            '<div style="margin-top: 0.8rem; font-weight: 700; font-size: 0.875rem;">View Photos & Details →</div>' +
+            '</div></a>';
+        }).join("");
+        return '<div class="district-box">' +
+          '<h2>' + d.name + '</h2>' +
+          '<p style="color: #475569; font-size: 0.95rem;">' + d.tagline + '</p>' +
+          '<div class="grid">' + cards + '</div>' +
+          '</div>';
+      }).join("");
+    }
+
+    function setDistrict(id) { activeDistrict = id; renderFilters(); renderDistricts(); }
+    renderFilters();
+    renderDistricts();
+  </script>
+</body>
+</html>
