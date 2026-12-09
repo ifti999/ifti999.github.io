@@ -4,241 +4,159 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Wild Ladakh | Complete Ladakh Travel, Wildlife, Trekking & Stays</title>
-  <link rel="stylesheet" href="styles.css" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #f8fafc; color: #0f172a; line-height: 1.6; }
+    header { background: #0f172a; color: #fff; padding: 4.5rem 1.5rem; text-align: center; }
+    header span { display: inline-block; background: rgba(245,158,11,0.2); color: #fcd34d; font-size: 0.875rem; font-weight: 600; padding: 0.35rem 1rem; border-radius: 99px; margin-bottom: 1rem; }
+    header h1 { font-size: 2.5rem; font-weight: 800; margin-bottom: 1rem; }
+    header h1 span { background: none; color: #fbbf24; font-size: inherit; padding: 0; margin: 0; }
+    header p { color: #cbd5e1; max-width: 650px; margin: 0 auto 2rem; font-size: 1.1rem; }
+    header a { display: inline-block; padding: 0.8rem 1.5rem; border-radius: 0.5rem; font-weight: 700; text-decoration: none; margin: 0.3rem; }
+    header a:first-of-type { background: #f59e0b; color: #0f172a; }
+    header a:last-of-type { border: 1px solid #64748b; color: #fff; }
+    section { max-width: 1100px; margin: 0 auto; padding: 3rem 1.5rem; }
+    section h2 { font-size: 1.85rem; font-weight: 800; text-align: center; margin-bottom: 0.5rem; }
+    section > div > p, section > p { text-align: center; color: #475569; margin-bottom: 2rem; }
+    .grid { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 1rem; padding: 1.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+    #district-filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-bottom: 2rem; }
+    #district-filters button { padding: 0.5rem 1rem; border-radius: 99px; font-weight: 600; font-size: 0.875rem; cursor: pointer; border: 1px solid #cbd5e1; background: #fff; color: #334155; }
+    #district-filters button.active { background: #f59e0b; color: #0f172a; border-color: #f59e0b; }
+    .district-box { background: #fff; border: 1px solid #e2e8f0; border-radius: 1rem; padding: 1.5rem; margin-bottom: 2rem; }
+    .place-card { display: block; text-decoration: none; color: inherit; border: 1px solid #e2e8f0; border-radius: 0.75rem; overflow: hidden; background: #fff; }
+    .place-card img { width: 100%; height: 190px; object-fit: cover; display: block; }
+    .place-card-body { padding: 1.25rem; }
+    .tag { font-size: 0.75rem; font-weight: 700; text-transform: uppercase; color: #d97706; }
+    form { display: flex; flex-direction: column; gap: 1rem; }
+    label { display: block; font-size: 0.875rem; font-weight: 600; margin-bottom: 0.3rem; }
+    input, select, textarea { width: 100%; padding: 0.65rem 0.9rem; border: 1px solid #cbd5e1; border-radius: 0.5rem; font-size: 1rem; background: #fff; }
+    form button { padding: 0.9rem; border: none; border-radius: 0.5rem; font-weight: 700; font-size: 1rem; cursor: pointer; width: 100%; margin-top: 0.4rem; }
+    form button[type="submit"] { background: #f59e0b; color: #0f172a; }
+    form button[type="button"] { background: #059669; color: #fff; }
+  </style>
 </head>
-<body class="bg-slate-50 text-slate-900">
+<body>
 
-  <!-- Hero Section -->
-  <header class="bg-slate-900 text-white py-20 px-6">
-    <div class="max-w-5xl mx-auto text-center">
-      <span class="inline-block bg-amber-500/20 text-amber-300 text-sm font-semibold px-4 py-1 rounded-full mb-4">
-        Trusted Pan-Ladakh Travel & Wildlife Experts
-      </span>
-      <h1 class="text-4xl md:text-6xl font-bold tracking-tight mb-6">
-        Explore Every Corner of <span class="text-amber-400">Wild Ladakh</span>
-      </h1>
-      <p class="text-lg md:text-xl text-slate-300 max-w-2xl mx-auto mb-8">
-        Wildlife safaris, trekking, biking tours, car rentals, winter sports, Ladakhi culture, festivals, and verified hotels—crafted for every traveler across all 8 districts.
-      </p>
-      <div class="flex flex-wrap justify-center gap-4">
-        <a href="#districts" class="bg-amber-500 hover:bg-amber-600 text-slate-950 font-semibold px-6 py-3 rounded-lg transition">
-          Explore All 8 Districts
-        </a>
-        <a href="#book" class="border border-slate-500 hover:border-white text-white font-semibold px-6 py-3 rounded-lg transition">
-          Book Now
-        </a>
-      </div>
+  <header>
+    <span>Trusted Pan-Ladakh Travel & Wildlife Experts</span>
+    <h1>Explore Every Corner of <span>Wild Ladakh</span></h1>
+    <p>Wildlife safaris, trekking, biking tours, car rentals, winter sports, Ladakhi culture, festivals, and verified hotels—across all 8 districts.</p>
+    <div>
+      <a href="#districts">Explore All 8 Districts</a>
+      <a href="#book">Book Now</a>
     </div>
   </header>
 
-  <!-- Trust Bar -->
-  <section class="bg-white border-b border-slate-200 py-8 px-6">
-    <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 text-center">
-      <div>
-        <h3 class="font-bold text-slate-900">100% Native Ladakh Network</h3>
-        <p class="text-sm text-slate-600">Operated by trusted local guides, wildlife trackers, and drivers.</p>
-      </div>
-      <div>
-        <h3 class="font-bold text-slate-900">Transparent & Verified</h3>
-        <p class="text-sm text-slate-600">Honest pricing, verified hotels & homestays, zero hidden costs.</p>
-      </div>
-      <div>
-        <h3 class="font-bold text-slate-900">24/7 On-Ground Support</h3>
-        <p class="text-sm text-slate-600">Direct local assistance across every pass and valley in Ladakh.</p>
-      </div>
+  <section>
+    <div class="grid">
+      <div class="card"><h3>100% Native Ladakh Network</h3><p>Operated by trusted local guides, wildlife trackers, and drivers.</p></div>
+      <div class="card"><h3>Transparent & Verified</h3><p>Honest pricing, verified hotels & homestays, zero hidden costs.</p></div>
+      <div class="card"><h3>24/7 On-Ground Support</h3><p>Direct local assistance across every pass and valley in Ladakh.</p></div>
     </div>
   </section>
 
-  <!-- Interactive 8-District Explorer -->
-  <section id="districts" class="max-w-6xl mx-auto py-16 px-6">
-    <div class="text-center mb-8">
-      <h2 class="text-3xl font-bold mb-3">Explore Ladakh by District</h2>
-      <p class="text-slate-600">Tap a district below, then click any destination to view photos and trip details.</p>
-    </div>
-
-    <div id="district-filters" class="flex flex-wrap justify-center gap-2 mb-12"></div>
-    <div id="district-list" class="space-y-12"></div>
+  <section id="districts">
+    <h2>Explore Ladakh by District</h2>
+    <p>Tap a district below, then click any destination to view photos and trip details.</p>
+    <div id="district-filters"></div>
+    <div id="district-list"></div>
   </section>
 
-  <!-- Everything We Offer Section -->
-  <section class="bg-white border-t border-b border-slate-200 py-16 px-6">
-    <div class="max-w-6xl mx-auto">
-      <h2 class="text-3xl font-bold text-center mb-10">Complete Travel Services for Everyone</h2>
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200">
-          <h3 class="font-bold text-lg mb-2">Wild Safaris & Wildlife</h3>
-          <p class="text-sm text-slate-600">Snow Leopards in Leh & Sham, Himalayan Brown Bears in Drass, and Black-necked Cranes in Changthang.</p>
-        </div>
-        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200">
-          <h3 class="font-bold text-lg mb-2">Biking Tours & Car Rentals</h3>
-          <p class="text-sm text-slate-600">Royal Enfield expeditions across Umling La & Khardung La, or comfortable local SUVs with experienced drivers.</p>
-        </div>
-        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200">
-          <h3 class="font-bold text-lg mb-2">Winter Sports & Expeditions</h3>
-          <p class="text-sm text-slate-600">Book winter adventures including Chadar frozen river trek, Drass skiing, and Leh & Kargil ice hockey.</p>
-        </div>
-        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200">
-          <h3 class="font-bold text-lg mb-2">Trekking & Scenic Tours</h3>
-          <p class="text-sm text-slate-600">Guided Himalayan treks and scenic circuits across Zanskar, Suru Valley, Nubra, and Pangong.</p>
-        </div>
-        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200">
-          <h3 class="font-bold text-lg mb-2">Culture, Cuisine & Festivals</h3>
-          <p class="text-sm text-slate-600">Experience Purig, Balti, Brokpa, and Ladakhi traditions—from Hemis & Mamani festivals to Thukpa, Skyu, and apricot delicacies.</p>
-        </div>
-        <div class="p-6 rounded-xl bg-slate-50 border border-slate-200">
-          <h3 class="font-bold text-lg mb-2">Hotels & Local Stays</h3>
-          <p class="text-sm text-slate-600">Book verified hotels, camps, and authentic homestays across Leh, Kargil, Drass, Padum, Nubra, and Pangong.</p>
-        </div>
-      </div>
+  <section>
+    <h2>Complete Travel Services for Everyone</h2>
+    <div class="grid">
+      <div class="card"><h3>Wild Safaris & Wildlife</h3><p>Snow Leopards in Leh & Sham, Himalayan Brown Bears in Drass, and Black-necked Cranes in Changthang.</p></div>
+      <div class="card"><h3>Biking Tours & Car Rentals</h3><p>Royal Enfield expeditions across Umling La & Khardung La, or comfortable local SUVs with experienced drivers.</p></div>
+      <div class="card"><h3>Winter Sports & Expeditions</h3><p>Book winter adventures including Chadar frozen river trek, Drass skiing, and Leh & Kargil ice hockey.</p></div>
+      <div class="card"><h3>Trekking & Scenic Tours</h3><p>Guided Himalayan treks and scenic circuits across Zanskar, Suru Valley, Nubra, and Pangong.</p></div>
+      <div class="card"><h3>Culture, Cuisine & Festivals</h3><p>Experience Purig, Balti, Brokpa, and Ladakhi traditions—from Hemis & Mamani festivals to Thukpa, Skyu, and apricot delicacies.</p></div>
+      <div class="card"><h3>Hotels & Local Stays</h3><p>Book verified hotels, camps, and authentic homestays across Leh, Kargil, Drass, Padum, Nubra, and Pangong.</p></div>
     </div>
   </section>
 
-  <!-- Full Booking Form Section -->
-  <section id="book" class="max-w-3xl mx-auto py-16 px-6">
-    <div class="bg-white p-8 md:p-10 rounded-2xl border border-slate-200 shadow-sm">
-      <div class="text-center mb-8">
-        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Fast & Trusted Booking</span>
-        <h2 class="text-3xl font-bold mt-1 mb-2">Book Your Ladakh Trip, Stay or Vehicle</h2>
-        <p class="text-slate-600 text-sm">Fill out your details below. Our local team will confirm availability and send a custom quote.</p>
-      </div>
-
-      <form id="bookingForm" action="https://web3forms.com" method="POST" class="space-y-5">
+  <section id="book" style="max-width: 720px;">
+    <div class="card">
+      <h2>Book Your Ladakh Trip, Stay or Vehicle</h2>
+      <p>Fill out your details below. Our local team will confirm availability and send a custom quote.</p>
+      <form action="https://web3forms.com" method="POST">
         <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE" />
         <input type="hidden" name="subject" value="New Booking Inquiry - Wild Ladakh" />
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div>
-            <label class="block text-sm font-semibold mb-1">Full Name *</label>
-            <input type="text" name="name" id="b-name" required placeholder="Your Name" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-amber-500 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-sm font-semibold mb-1">Phone / WhatsApp Number *</label>
-            <input type="tel" name="phone" id="b-phone" required placeholder="+91 98765 43210" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-amber-500 focus:outline-none" />
-          </div>
+        <div><label>Full Name *</label><input type="text" name="name" id="b-name" required placeholder="Your Name" /></div>
+        <div><label>Phone / WhatsApp Number *</label><input type="tel" name="phone" id="b-phone" required placeholder="+91 98765 43210" /></div>
+        <div><label>What Do You Want to Book? *</label>
+          <select name="service" id="b-service">
+            <option value="Complete Ladakh Tour Package">Complete Ladakh Tour Package</option>
+            <option value="Hotel / Homestay / Camp Booking">Hotel / Homestay / Camp Booking</option>
+            <option value="Wildlife Safari">Wildlife Safari (Snow Leopard / Brown Bear)</option>
+            <option value="Bike Rental / Biking Expedition">Bike Rental / Biking Expedition</option>
+            <option value="Car / SUV Rental with Driver">Car / SUV Rental with Driver</option>
+            <option value="Trekking Expedition">Trekking Expedition</option>
+            <option value="Winter Sports / Winter Booking">Winter Sports / Winter Booking</option>
+          </select>
         </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-          <div>
-            <label class="block text-sm font-semibold mb-1">Email Address</label>
-            <input type="email" name="email" placeholder="you@example.com" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-amber-500 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-sm font-semibold mb-1">What Do You Want to Book? *</label>
-            <select name="service" id="b-service" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-amber-500 focus:outline-none bg-white">
-              <option value="Complete Ladakh Tour Package">Complete Ladakh Tour Package</option>
-              <option value="Hotel / Homestay / Camp Booking">Hotel / Homestay / Camp Booking</option>
-              <option value="Wildlife Safari (Snow Leopard / Brown Bear)">Wildlife Safari (Snow Leopard / Brown Bear)</option>
-              <option value="Bike Rental / Biking Expedition">Bike Rental / Biking Expedition</option>
-              <option value="Car / SUV Rental with Driver">Car / SUV Rental with Driver</option>
-              <option value="Trekking Expedition">Trekking Expedition</option>
-              <option value="Winter Sports / Winter Booking">Winter Sports / Winter Booking</option>
-            </select>
-          </div>
+        <div><label>Preferred District</label>
+          <select name="district" id="b-district">
+            <option value="All Ladakh">All Ladakh (Leh & Kargil)</option>
+            <option value="Leh">Leh</option>
+            <option value="Kargil">Kargil</option>
+            <option value="Drass">Drass</option>
+            <option value="Sankoo">Sankoo</option>
+            <option value="Zanskar">Zanskar</option>
+            <option value="Sham">Sham</option>
+            <option value="Nubra">Nubra</option>
+            <option value="Changthang">Changthang</option>
+          </select>
         </div>
+        <div><label>Travel Date *</label><input type="date" name="date" id="b-date" required /></div>
+        <div><label>Number of Guests *</label><input type="number" name="guests" id="b-guests" min="1" value="2" required /></div>
+        <div><label>Special Requests</label><textarea name="message" id="b-message" rows="3" placeholder="Tell us your requirements..."></textarea></div>
+        <button type="submit">Submit Booking Request</button>
+        <button type="button" onclick="sendViaWhatsApp()">Send Booking on WhatsApp</button>
+      </form>
+    </div>
+  </section>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-          <div>
-            <label class="block text-sm font-semibold mb-1">Preferred District / Circuit</label>
-            <select name="district" id="b-district" class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-amber-500 focus:outline-none bg-white">
-              <option value="All Ladakh (Leh & Kargil)">All Ladakh (Leh & Kargil)</option>
-              <option value="Leh">Leh</option>
-              <option value="Kargil">Kargil</option>
-              <option value="Drass">Drass</option>
-              <option value="Sankoo (Suru Valley)">Sankoo (Suru Valley)</option>
-              <option value="Zanskar">Zanskar</option>
-              <option value="Sham">Sham</option>
-              <option value="Nubra">Nubra</option>
-              <option value="Changthang">Changthang</option>
-            </select>
-          </div>
-          <div>
-            <label class="block text-sm font-semibold mb-1">Travel Date *</label>
-            <input type="date" name="date" id="b-date" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-amber-500 focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-sm font-semibold mb-1">Number of Guests *</label>
-            <input type="number" name="guests" id="b-guests" min="1" value="2" required class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-amber-500 focus:outline-none" />
-          </div>
-        </div>
+  <script src="data.js"></script>
+  <script>
+    const WHATSAPP_NUMBER = "910000000000";
 
-        <div>
-          <label class="block text-sm font-semibold mb-1">Special Requests (Hotels, Bikes, Festivals, Custom Plan)</label>
-          <textarea name="message" id="b-message" rows="3" placeholder="Tell us your requirements..." class="w-full px-4 py-2.5 rounded-lg border border-slate-300 focus:border-amber-500 focus:outline-none"></textarea>
-        </div>
+    function sendViaWhatsApp() {
+      const name = document.getElementById("b-name").value || "Traveler";
+      const service = document.getElementById("b-service").value;
+      const district = document.getElementById("b-district").value;
+      const date = document.getElementById("b-date").value || "Flexible";
+      const guests = document.getElementById("b-guests").value || "2";
+      const notes = document.getElementById("b-message").value || "None";
+      const text = "Hello Wild Ladakh! I want to make a booking:\n• Name: " + name + "\n• Service: " + service + "\n• Region: " + district + "\n• Date: " + date + "\n• Guests: " + guests + "\n• Notes: " + notes;
+      window.open("https://wa.me" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text), "_blank");
+    }
 
-Submit Booking Request
+    let activeDistrict = "all";
+    const filterContainer = document.getElementById("district-filters");
+    const listContainer = document.getElementById("district-list");
 
+    function renderFilters() {
+      if (typeof ladakhDistricts === "undefined") return;
+      let html = '<button onclick="setDistrict(\'all\')" class="' + (activeDistrict === "all" ? "active" : "") + '">All 8 Districts</button>';
+      ladakhDistricts.forEach(function(d) {
+        html += '<button onclick="setDistrict(\'' + d.id + '\')" class="' + (activeDistrict === d.id ? "active" : "") + '">' + d.name + '</button>';
+      });
+      filterContainer.innerHTML = html;
+    }
 
-Send Booking on WhatsApp
-
-
-
-const WHATSAPP_NUMBER = "910000000000";
-function sendViaWhatsApp() {
-const name = document.getElementById("b-name").value || "Traveler";
-const service = document.getElementById("b-service").value;
-const district = document.getElementById("b-district").value;
-const date = document.getElementById("b-date").value || "Flexible";
-const guests = document.getElementById("b-guests").value || "2";
-const notes = document.getElementById("b-message").value || "None";
-const text = "Hello Wild Ladakh! I want to make a booking:\n" +
-"• Name: " + name + "\n" +
-"• Service: " + service + "\n" +
-"• Region: " + district + "\n" +
-"• Date: " + date + "\n" +
-"• Guests: " + guests + "\n" +
-"• Notes: " + notes;
-window.open("wa.me" + WHATSAPP_NUMBER + "?text=" + encodeURIComponent(text), "_blank");
-}
-let activeDistrict = "all";
-const filterContainer = document.getElementById("district-filters");
-const listContainer = document.getElementById("district-list");
-function renderFilters() {
-const allBtn = '<button onclick="setDistrict('all')" class="px-4 py-2 rounded-full text-sm font-semibold transition ' +
-(activeDistrict === "all" ? "bg-amber-500 text-slate-950" : "bg-white text-slate-700 border border-slate-300 hover:border-amber-500") +
-'">All 8 Districts';
-const districtBtns = ladakhDistricts
-.map(function(d) {
-return '<button onclick="setDistrict('' + d.id + '')" class="px-4 py-2 rounded-full text-sm font-semibold transition ' +
-(activeDistrict === d.id ? "bg-amber-500 text-slate-950" : "bg-white text-slate-700 border border-slate-300 hover:border-amber-500") +
-'">' + d.name + '';
-})
-.join("");
-filterContainer.innerHTML = allBtn + districtBtns;
-}
-function renderDistricts() {
-const visible = activeDistrict === "all"
-? ladakhDistricts
-: ladakhDistricts.filter(function(d) { return d.id === activeDistrict; });
-listContainer.innerHTML = visible
-.map(function(d) {
-const cardsHtml = d.places.map(function(p) {
+    function renderDistricts() {
+      if (typeof ladakhDistricts === "undefined") return;
+      const visible = activeDistrict === "all" ? ladakhDistricts : ladakhDistricts.filter(function(d) { return d.id === activeDistrict; });
+listContainer.innerHTML = visible.map(function(d) {
+const cards = d.places.map(function(p) {
 return '' +
 '' +
-'' +
-'' +
-'' +
-'' + p.category + '' +
-'' + p.title + '' +
-'' + p.summary + '' +
-'View Photos & Details →' +
-'';
+'' + p.category + '' + p.title + '' + p.summary + 'View Photos & Details →';
 }).join("");
-return '' +
-'' +
-'' + d.name + '' +
-'' + d.tagline + '' +
-'' +
-'' +
-cardsHtml +
-'';
-})
-.join("");
+return '' + d.name + '' + d.tagline + '' + cards + '';
+}).join("");
 }
-function setDistrict(id) {
-activeDistrict = id;
-renderFilters();
-renderDistricts();
-}
+function setDistrict(id) { activeDistrict = id; renderFilters(); renderDistricts(); }
 renderFilters();
 renderDistricts();
